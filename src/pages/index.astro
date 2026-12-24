@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/images/avatar.webp';
+import BackgroundItem from '../components/BackgroundItem.astro';
+import Section from '../components/Section.astro';
+import { education, experience } from '../data/background';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  {/* 讓舊網站分享出去的 /#/projects 這類連結仍能開到正確頁面 */}
+  <script is:inline slot="head">
+    if (/^#\/(projects|honors|cv)$/.test(location.hash)) {
+      location.replace(location.hash.slice(1) + '/');
+    }
+  </script>
+
+  <Section heading="About">
+    <div class="mb-5 flex flex-wrap items-center justify-center gap-x-7.5 gap-y-5">
+      <Image
+        src={avatar}
+        alt={site.name}
+        widths={[250, 400, 800, 1200]}
+        sizes="(max-width: 600px) 250px, 400px"
+        priority
+        class="w-62.5 rounded-[10px] sm:w-100"
+      />
+      <div class="min-w-75 flex-1 space-y-4 px-2.5 pb-4 text-justify">
+        <p>Hi, I'm Robin. My Chinese name is Chia-Yang Tsai (<span lang="zh-Hant">蔡家洋</span>).</p>
+        <p>
+          I am a master's student in electrical engineering at National Taiwan University (NTU),
+          advised by Prof. Sy-Yen Kuo. I hold a bachelor's degree from National Central University
+          (NCU). My research focuses on chip security and IC design flow.
+        </p>
+        <p>
+          I have interned at TSMC and Academia Sinica. Additionally, I served as activities officer
+          for the NCU Yunlin-Chiayi Area Alumni Association. For more details about my background and
+          work, please check my CV or contact me at r11921a03@ntu.edu.tw.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section heading="Education">
+    <ul>
+      {education.map((entry) => <BackgroundItem {...entry} />)}
+    </ul>
+  </Section>
+
+  <Section heading="Experience">
+    <ul>
+      {experience.map((entry) => <BackgroundItem {...entry} />)}
+    </ul>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+type Props = Project;
+
+const { title, context, summary, image, imageAlt } = Astro.props;
+---
+
+<li class="mb-5 flex flex-col items-center gap-7.5 px-2.5 sm:flex-row sm:items-start sm:gap-10">
+  <Image
+    src={image}
+    alt={imageAlt}
+    widths={[400, 800, 1200]}
+    sizes="(max-width: 600px) 80vw, 400px"
+    class="w-4/5 border border-[#ccc] bg-white p-[5px] shadow-[0_0_10px_rgb(0_0_0/0.1)] sm:w-100 sm:min-w-0"
+  />
+  <div class="w-full sm:flex-1">
+    <h3 class="mb-[5px] text-center text-[1.2rem] leading-normal font-bold sm:text-left">{title}</h3>
+    <p class="mb-2.5 text-[0.9rem] leading-normal text-muted">{context}</p>
+    <p class="mb-2.5 text-body">{summary}</p>
+  </div>
+</li>

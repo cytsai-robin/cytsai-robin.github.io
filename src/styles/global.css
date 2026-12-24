@@ -1,0 +1,15 @@
+/* 只掃描 src，避免把 legacy 的 class 一起打包 */
+@import 'tailwindcss' source('../');
+
+@theme {
+  --font-sans: Arial, sans-serif;
+
+  --breakpoint-sm: 601px;
+  --breakpoint-lg: 992px;
+
+  --color-surface: #f4f4f4;
+  --color-chrome: #333;
+  --color-ink: #212529;
+  --color-body: #555;
+  --color-muted: #888;
+}
