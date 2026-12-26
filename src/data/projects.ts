@@ -15,7 +15,7 @@ export const projects: Project[] = [
       'Analyzed blind spots in testability-based hardware Trojan detection and proposed a Trojan model that evades it, showing the need for stronger detection methods.',
     link: {
       label: 'View abstract',
-      href: 'https://www.airitilibrary.com/Article/Detail/U0001-0244240503541a03',
+      href: 'https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/93585',
     },
   },
   {
