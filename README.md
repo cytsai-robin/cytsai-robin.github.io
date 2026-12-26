@@ -27,7 +27,7 @@ npm run build    # 型別檢查並輸出到 dist/
 
 ## legacy
 
-`legacy/` 是 2024 年手寫的第一版網站，原封不動保留作為紀念，不會被部署。想看當年的樣子：
+`legacy/` 是 2024 年手寫的第一版網站，除了移除舊的 CV PDF，其餘原封不動保留作為紀念，不會被部署。想看當年的樣子：
 
 ```bash
 python3 -m http.server 8000 -d legacy
