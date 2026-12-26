@@ -20,7 +20,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="only light" />
+    {/* Set the theme before first paint: saved choice, then system setting */}
+    <script is:inline>
+      {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const applyTheme = () => {
+          document.documentElement.dataset.theme =
+            localStorage.getItem('theme') ?? (system.matches ? 'dark' : 'light');
+        };
+        applyTheme();
+        system.addEventListener('change', applyTheme);
+      }
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -31,7 +42,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalUrl} />
     <slot name="head" />
   </head>
-  <body class="bg-white font-sans text-[17px] leading-relaxed text-ink">
+  <body class="bg-page font-sans text-[17px] leading-relaxed text-ink">
     <div class="mx-auto flex min-h-dvh max-w-[1120px] flex-col px-6">
       <Navbar />
       <slot />

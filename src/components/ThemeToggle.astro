@@ -1,0 +1,23 @@
+---
+import MoonIcon from '../assets/icons/moon.svg';
+import SunIcon from '../assets/icons/sun.svg';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Switch between light and dark mode"
+  title="Switch between light and dark mode"
+  class="-mr-2 grid size-9 cursor-pointer place-items-center rounded-full text-muted hover:bg-panel hover:text-ink"
+>
+  <MoonIcon class="size-5 dark:hidden" aria-hidden="true" />
+  <SunIcon class="hidden size-5 dark:block" aria-hidden="true" />
+</button>
+
+<script>
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  });
+</script>

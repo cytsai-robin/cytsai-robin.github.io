@@ -15,7 +15,7 @@ const [opening, ...paragraphs] = profile.intro;
     <ul class="mt-5 flex flex-wrap gap-y-1 text-base text-muted">
       {
         profile.topics.map((topic) => (
-          <li class="not-last:after:mx-2.5 not-last:after:text-[#c3cbd3] not-last:after:content-['/']">
+          <li class="not-last:after:mx-2.5 not-last:after:text-faint not-last:after:content-['/']">
             {topic}
           </li>
         ))
@@ -29,9 +29,9 @@ const [opening, ...paragraphs] = profile.intro;
     </div>
     <div class="mt-5"><ContactLinks /></div>
   </div>
-  {/* 證件照是白底，用混色疊上淡色背景，圓框才看得出來 */}
+  {/* Multiply tints the photo’s white background so the circle stands out */}
   <div
-    class="isolate size-44 shrink-0 overflow-hidden rounded-full border-[6px] border-white bg-[#e6ecf2] shadow-[0_0_0_1px_var(--color-line),0_18px_40px_rgb(24_34_45/0.14)] sm:size-60 lg:mr-6 lg:size-75"
+    class="isolate size-44 shrink-0 overflow-hidden rounded-full border-[6px] border-page bg-[#e6ecf2] shadow-[0_0_0_1px_var(--color-line),0_18px_40px_rgb(24_34_45/0.14)] sm:size-60 lg:mr-6 lg:size-75"
   >
     <Image
       src={portrait}

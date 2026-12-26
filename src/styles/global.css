@@ -1,21 +1,37 @@
-/* 只掃描 src，避免把 legacy 的 class 一起打包 */
+/* Scan src only, so classes in legacy/ are left out */
 @import 'tailwindcss' source('../');
+
+/* data-theme is set in BaseLayout and ThemeToggle */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme {
   --font-sans: 'Figtree Variable', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   --font-serif: 'Young Serif', 'Noto Serif TC', Georgia, serif;
 
+  --color-page: #ffffff;
   --color-ink: #18222d;
   --color-muted: #55616c;
+  --color-faint: #c3cbd3;
   --color-line: #dfe4e8;
   --color-panel: #f3f6f9;
   --color-accent: #2a5a9c;
 }
 
 @layer base {
-  /* 固定淺色，不跟隨系統的深色模式 */
   :root {
     color-scheme: only light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-page: #12181f;
+    --color-ink: #e6ebf0;
+    --color-muted: #a3aeb9;
+    --color-faint: #4f5b67;
+    --color-line: #2a343e;
+    --color-panel: #1e2730;
+    --color-accent: #8ab4f0;
   }
 
   h1,

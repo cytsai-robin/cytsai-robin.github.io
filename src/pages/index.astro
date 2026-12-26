@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  {/* 讓舊網站分享出去的 /#/projects 這類連結仍能開到對應內容 */}
+  {/* Redirect links from the old site, such as /#/projects */}
   <script is:inline slot="head" define:vars={{ cv: site.cv }}>
     const page = location.hash.match(/^#\/(projects|honors|cv)$/)?.[1];
     const target = { projects: '#projects', honors: '#experience', cv };

@@ -13,7 +13,7 @@ const { entries } = Astro.props;
   {
     entries.map(({ title, detail, period, logo, logoAlt }) => (
       <li class="flex gap-5 py-5 first:pt-0 last:pb-0">
-        <span class="grid size-13 shrink-0 place-items-center rounded-lg border border-line">
+        <span class="grid size-13 shrink-0 place-items-center rounded-lg border border-line bg-white">
           <Image src={logo} alt={logoAlt} width={120} class="size-10 object-contain" />
         </span>
         <div class="flex-1 justify-between gap-6 sm:flex">

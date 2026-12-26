@@ -13,9 +13,9 @@ export const site = {
 export const profile = {
   nickname: 'Robin',
   chineseName: '蔡家洋',
-  /** 名字下方的關鍵字 */
+  /** Shown below the name */
   topics: ['CPU physical design', 'Flow automation'],
-  /** 自我介紹，每個字串是一段；第一段會接在「Hi, I’m Robin (蔡家洋).」後面 */
+  /** One string per paragraph; the first follows “Hi, I’m Robin (蔡家洋).” */
   intro: [
     'I’m a CPU physical design engineer at Qualcomm. Before that, I was on the high performance computing team at MediaTek, and I interned at TSMC and Academia Sinica.',
     'I received my master’s degree in electrical engineering from National Taiwan University, advised by Prof. Sy-Yen Kuo, and my bachelor’s degree from National Central University. My master’s research was in hardware security.',

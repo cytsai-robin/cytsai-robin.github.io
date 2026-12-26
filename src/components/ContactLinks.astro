@@ -10,8 +10,8 @@ import { contacts } from '../data/site';
           href={href}
           aria-label={label}
           title={label}
-          style={{ color }}
-          class="grid size-11 place-items-center rounded-full hover:bg-panel"
+          style={{ '--brand': color }}
+          class="grid size-11 place-items-center rounded-full text-(--brand) hover:bg-panel dark:text-[color-mix(in_oklab,var(--brand),white_40%)]"
         >
           <Icon class="h-5.5 w-auto fill-current" aria-hidden="true" />
         </a>
