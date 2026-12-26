@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { BackgroundEntry } from '../data/background';
+
+interface Props {
+  entries: BackgroundEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="divide-y divide-line">
+  {
+    entries.map(({ title, detail, period, logo, logoAlt }) => (
+      <li class="flex gap-5 py-5 first:pt-0 last:pb-0">
+        <span class="grid size-13 shrink-0 place-items-center rounded-lg border border-line">
+          <Image src={logo} alt={logoAlt} width={120} class="size-10 object-contain" />
+        </span>
+        <div class="flex-1 justify-between gap-6 sm:flex">
+          <div>
+            <h3 class="font-semibold">{title}</h3>
+            <p class="text-base text-muted">{detail}</p>
+          </div>
+          <p class="shrink-0 text-[15px] text-muted sm:pt-0.5">{period}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

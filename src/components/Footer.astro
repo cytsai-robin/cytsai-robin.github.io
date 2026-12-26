@@ -1,27 +1,11 @@
 ---
-import { contacts, site } from '../data/site';
+import { site } from '../data/site';
+import ContactLinks from './ContactLinks.astro';
 ---
 
-<footer class="bg-chrome py-7.5 text-center text-white">
-  <p>&copy; {site.copyrightYear} {site.name}</p>
-  <ul class="mt-6.5 flex flex-wrap justify-center gap-x-5">
-    {
-      contacts.map(({ label, href, icon: Icon }) => (
-        <li>
-          <a
-            href={href}
-            target={href.startsWith('http') ? '_blank' : undefined}
-            rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            class="group flex items-center gap-[5px] hover:underline"
-          >
-            <Icon
-              class="h-4 w-auto fill-current transition-transform duration-300 group-hover:scale-110"
-              aria-hidden="true"
-            />
-            {label}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<footer
+  class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8 text-[15px] text-muted"
+>
+  <p>&copy; {site.name}</p>
+  <ContactLinks />
 </footer>

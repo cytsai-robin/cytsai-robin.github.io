@@ -16,11 +16,11 @@ npm run build    # 型別檢查並輸出到 dist/
 
 | 要改的內容 | 檔案 |
 | --- | --- |
-| 自我介紹 | `src/pages/index.astro` |
-| 學歷、經歷 | `src/data/background.ts` |
+| 自我介紹、關鍵字、聯絡方式 | `src/data/site.ts` |
+| 經歷、學歷 | `src/data/background.ts` |
+| 技能 | `src/data/skills.ts` |
 | 專案 | `src/data/projects.ts` |
-| 獎項 | `src/data/honors.ts` |
-| 導覽列、聯絡方式、頁尾年份 | `src/data/site.ts` |
+| 大頭照 | `src/assets/images/portrait.webp` |
 | CV | `public/CV_resume-cytsai.pdf` |
 
 圖片放在 `src/assets/images/`，建置時會自動壓縮並產生各種尺寸。

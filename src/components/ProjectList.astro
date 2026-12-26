@@ -1,0 +1,25 @@
+---
+import { projects } from '../data/projects';
+---
+
+<ul class="divide-y divide-line">
+  {
+    projects.map(({ title, context, year, summary, link }) => (
+      <li class="gap-x-6 py-5 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[1fr_auto]">
+        <div>
+          <h3 class="font-semibold text-balance">{title}</h3>
+          <p class="text-base text-muted">{context}</p>
+        </div>
+        <p class="text-[15px] text-muted sm:pt-0.5">{year}</p>
+        <div class="mt-2 max-w-[600px] text-base">
+          <p>{summary}</p>
+          {link && (
+            <a href={link.href} class="mt-2 inline-block text-accent hover:underline">
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

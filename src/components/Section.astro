@@ -1,15 +1,21 @@
 ---
 interface Props {
+  id: string;
   heading: string;
+  /** 寬螢幕時標題放左欄、內容放右欄 */
+  split?: boolean;
 }
 
-const { heading } = Astro.props;
+const { id, heading, split = false } = Astro.props;
 ---
 
-<section class="group">
-  <hr class="my-4 border-black/10 group-first:hidden" />
-  <h2 class="mt-7.5 mb-12.5 text-center text-[2rem] leading-[1.2] font-bold text-chrome">
-    {heading}
-  </h2>
+<section
+  id={id}
+  class:list={[
+    'grid gap-x-12 gap-y-5 border-t border-line py-12 sm:py-14',
+    split && 'lg:grid-cols-[240px_1fr]',
+  ]}
+>
+  <h2 class="font-serif text-[1.4rem]">{heading}</h2>
   <slot />
 </section>

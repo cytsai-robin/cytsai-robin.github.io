@@ -1,56 +1,22 @@
 ---
 import { navigation, site } from '../data/site';
-
-const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <nav
   aria-label="Main"
-  class="fixed inset-x-0 top-0 z-10 bg-chrome/90 p-4 text-white shadow-[0_2px_4px_rgb(0_0_0/0.1)]"
+  class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line py-4"
 >
-  <div class="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between lg:px-[15px]">
-    <a href="/" class="py-[5px] text-xl leading-[30px]">{site.name}</a>
-    <button
-      type="button"
-      id="menu-toggle"
-      aria-controls="menu"
-      aria-expanded="false"
-      class="mr-4 flex cursor-pointer items-center gap-2 px-3 py-1 text-xl leading-[30px] text-white/70 hover:text-white lg:hidden"
-    >
-      <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M1 3h14M1 8h14M1 13h14"></path>
-      </svg>
-      Menu
-    </button>
-    <div
-      id="menu"
-      class="invisible grid w-full grid-rows-[0fr] transition-all duration-300 data-open:visible data-open:grid-rows-[1fr] lg:visible lg:block lg:w-auto"
-    >
-      <ul class="overflow-hidden lg:flex">
-        {
-          navigation.map(({ label, href }) => (
-            <li class="ml-4">
-              <a
-                href={href}
-                aria-current={href === currentPath ? 'page' : undefined}
-                class="block py-4 text-white/90 hover:text-white aria-[current=page]:text-white lg:p-2"
-              >
-                {label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <a href="/" class="font-serif text-xl">{site.name}</a>
+  <div class="flex items-center gap-5 text-[15px] text-muted sm:gap-6">
+    {
+      navigation.map(({ label, href }) => (
+        <a href={href} class="hover:text-ink">
+          {label}
+        </a>
+      ))
+    }
+    <a href={site.cv} class="rounded-full bg-ink px-4 py-1 font-semibold text-white hover:bg-accent">
+      CV
+    </a>
   </div>
 </nav>
-
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
-  const menu = document.querySelector<HTMLElement>('#menu')!;
-
-  toggle.addEventListener('click', () => {
-    const open = menu.toggleAttribute('data-open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-</script>

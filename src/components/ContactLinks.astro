@@ -1,0 +1,21 @@
+---
+import { contacts } from '../data/site';
+---
+
+<ul class="-mx-2.5 flex">
+  {
+    contacts.map(({ label, href, icon: Icon, color }) => (
+      <li>
+        <a
+          href={href}
+          aria-label={label}
+          title={label}
+          style={{ color }}
+          class="grid size-11 place-items-center rounded-full hover:bg-panel"
+        >
+          <Icon class="h-5.5 w-auto fill-current" aria-hidden="true" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

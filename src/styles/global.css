@@ -2,14 +2,25 @@
 @import 'tailwindcss' source('../');
 
 @theme {
-  --font-sans: Arial, sans-serif;
+  --font-sans: 'Figtree Variable', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Young Serif', 'Noto Serif TC', Georgia, serif;
 
-  --breakpoint-sm: 601px;
-  --breakpoint-lg: 992px;
+  --color-ink: #18222d;
+  --color-muted: #55616c;
+  --color-line: #dfe4e8;
+  --color-panel: #f3f6f9;
+  --color-accent: #2a5a9c;
+}
 
-  --color-surface: #f4f4f4;
-  --color-chrome: #333;
-  --color-ink: #212529;
-  --color-body: #555;
-  --color-muted: #888;
+@layer base {
+  /* 固定淺色，不跟隨系統的深色模式 */
+  :root {
+    color-scheme: only light;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
+  }
 }

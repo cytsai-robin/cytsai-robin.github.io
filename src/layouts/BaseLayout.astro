@@ -1,6 +1,7 @@
 ---
+import '@fontsource-variable/figtree';
+import '@fontsource/young-serif';
 import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
 import Navbar from '../components/Navbar.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
@@ -15,10 +16,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
     <title>{pageTitle}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -29,12 +31,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalUrl} />
     <slot name="head" />
   </head>
-  <body class="flex min-h-dvh flex-col bg-surface font-sans text-ink">
-    <Navbar />
-    <Hero />
-    <main class="mx-auto w-full max-w-[950px] grow p-5">
+  <body class="bg-white font-sans text-[17px] leading-relaxed text-ink">
+    <div class="mx-auto flex min-h-dvh max-w-[1120px] flex-col px-6">
+      <Navbar />
       <slot />
-    </main>
-    <Footer />
+      <Footer />
+    </div>
   </body>
 </html>

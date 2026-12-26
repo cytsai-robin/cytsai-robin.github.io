@@ -1,19 +1,45 @@
 ---
 import { Image } from 'astro:assets';
-import hero from '../assets/images/hero.jpg';
-import { site } from '../data/site';
+import portrait from '../assets/images/portrait.webp';
+import { profile, site } from '../data/site';
+import ContactLinks from './ContactLinks.astro';
+
+const [opening, ...paragraphs] = profile.intro;
 ---
 
-<header class="relative h-75 overflow-hidden bg-chrome text-center text-white">
-  <Image
-    src={hero}
-    alt=""
-    widths={[640, 1024, 1536, 2000]}
-    sizes="max(100vw, 508px)"
-    priority
-    class="absolute inset-0 size-full object-cover object-[center_55%]"
-  />
-  <h1 class="absolute inset-x-0 top-[55%] -translate-y-1/2 text-[3.2rem] leading-[1.2]">
-    {site.name}
-  </h1>
+<header
+  class="flex flex-col-reverse gap-8 py-12 sm:flex-row sm:items-center sm:justify-between sm:gap-12 sm:py-18"
+>
+  <div class="max-w-[600px]">
+    <h1 class="font-serif text-[2.6rem] leading-[1.05] lg:text-[3.75rem]">{site.name}</h1>
+    <ul class="mt-5 flex flex-wrap gap-y-1 text-base text-muted">
+      {
+        profile.topics.map((topic) => (
+          <li class="not-last:after:mx-2.5 not-last:after:text-[#c3cbd3] not-last:after:content-['/']">
+            {topic}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-5 space-y-3 text-lg">
+      <p>
+        Hi, I’m {profile.nickname} (<span lang="zh-Hant" class="whitespace-nowrap">{profile.chineseName}</span>). {opening}
+      </p>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="mt-5"><ContactLinks /></div>
+  </div>
+  {/* 證件照是白底，用混色疊上淡色背景，圓框才看得出來 */}
+  <div
+    class="isolate size-44 shrink-0 overflow-hidden rounded-full border-[6px] border-white bg-[#e6ecf2] shadow-[0_0_0_1px_var(--color-line),0_18px_40px_rgb(24_34_45/0.14)] sm:size-60 lg:mr-6 lg:size-75"
+  >
+    <Image
+      src={portrait}
+      alt={site.name}
+      widths={[300, 600, 820]}
+      sizes="(max-width: 640px) 176px, 300px"
+      priority
+      class="size-full object-cover mix-blend-multiply"
+    />
+  </div>
 </header>
