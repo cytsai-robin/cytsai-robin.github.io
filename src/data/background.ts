@@ -34,21 +34,21 @@ export const education: BackgroundEntry[] = [
 export const experience: BackgroundEntry[] = [
   {
     title: 'Qualcomm',
-    detail: 'CPU Physical Design Engineer, Custom CPU Silicon (Nuvia)',
+    detail: 'CPU Physical Design Engineer, Custom CPU Silicon',
     period: 'Oct. 2026 – Present',
     logo: qualcomm,
     logoAlt: 'Qualcomm logo',
   },
   {
     title: 'MediaTek',
-    detail: 'CPU Physical Design Engineer, CAI / High Performance Computing',
+    detail: 'CPU Physical Design Engineer, CAI / High Performance Computing Dept.',
     period: 'Sep. 2024 – Sep. 2026',
     logo: mediatek,
     logoAlt: 'MediaTek logo',
   },
   {
     title: 'TSMC',
-    detail: 'Digital Implementation Intern, DTP / Test Chip Physical Design',
+    detail: 'Digital Implementation Intern, DTP / Test Chip Physical Design Dept.',
     period: 'Jul. 2023 – Aug. 2023',
     logo: tsmc,
     logoAlt: 'TSMC logo',
