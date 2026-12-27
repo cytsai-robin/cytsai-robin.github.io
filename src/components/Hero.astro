@@ -23,7 +23,7 @@ const [opening, ...paragraphs] = profile.intro;
     </ul>
     <div class="mt-5 space-y-3 text-lg">
       <p>
-        Hi, I’m {profile.nickname} (<span lang="zh-Hant" class="whitespace-nowrap">{profile.chineseName}</span>). {opening}
+        Hi, I’m {profile.nickname} (<span class="whitespace-nowrap">{site.name}</span>). {opening}
       </p>
       {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
