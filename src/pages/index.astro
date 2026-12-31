@@ -5,6 +5,7 @@ import ProjectList from '../components/ProjectList.astro';
 import Section from '../components/Section.astro';
 import SkillList from '../components/SkillList.astro';
 import { education, experience } from '../data/background';
+import { projects, sideProjects } from '../data/projects';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -29,7 +30,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <SkillList />
     </Section>
     <Section id="projects" heading="Projects" split>
-      <ProjectList />
+      <ProjectList projects={projects} />
+    </Section>
+    <Section id="side-project" heading="Side project" split>
+      <ProjectList projects={sideProjects} />
     </Section>
   </main>
 </BaseLayout>
